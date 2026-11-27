@@ -1,0 +1,141 @@
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+  padding: 12px;
+  border-radius: 10px;
+
+  background: color-mix(
+    in srgb,
+    var(--bg-card-default) 92%,
+    var(--text-secondary) 8%
+  );
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.corEntrada,
+.corSaida {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.corEntrada {
+  background: var(--finance-income);
+}
+
+.corSaida {
+  background: var(--finance-expense);
+}
+
+.valor {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.variacao {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.graficoPlaceholder {
+  display: grid;
+  place-items: center;
+
+  min-height: 200px;
+  border: 1px dashed var(--border-default);
+  border-radius: 8px;
+
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.alternar {
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  font: inherit;
+  color: var(--text-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.alternar:hover {
+  color: var(--text-secondary);
+}
+
+.tabelaContainer {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela th,
+.tabela td {
+  padding: 10px 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabela th {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.tabela td {
+  border-top: 1px solid var(--border-default);
+}
+
+.tabela th:first-child,
+.tabela td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.entrada {
+  color: var(--finance-income);
+}
+
+.saida {
+  color: var(--finance-expense);
+}
+
+@media (max-width: 600px) {
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+}

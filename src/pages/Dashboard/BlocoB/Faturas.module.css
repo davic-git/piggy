@@ -1,0 +1,57 @@
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fatura {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.fatura + .fatura {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-default);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nome {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.status {
+  padding: 3px 8px;
+  border-radius: 999px;
+
+  background: var(--bg-card-default);
+
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.valor {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.detalhe {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}

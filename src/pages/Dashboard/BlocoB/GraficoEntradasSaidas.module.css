@@ -1,0 +1,67 @@
+
+.container {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.grafico {
+  display: block;
+  width: 100%;
+  min-width: 440px;
+  height: auto;
+
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.destaque {
+  fill: color-mix(
+    in srgb,
+    var(--bg-card-default) 92%,
+    var(--text-secondary) 8%
+  );
+}
+
+.linhaGrade {
+  stroke: var(--border-default, #2E3D4D);
+  stroke-width: 0.8;
+}
+
+.linhaZero {
+  stroke: var(--text-secondary);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.entrada {
+  fill: var(--finance-income);
+}
+
+.saida {
+  fill: var(--finance-expense);
+}
+
+.eixo {
+  fill: var(--text-secondary);
+  font-size: 10px;
+}
+
+.mesAtual {
+  fill: var(--text-primary, #EEEBE5);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.rotuloValor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 100%;
+
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}

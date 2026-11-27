@@ -1,0 +1,86 @@
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  --barra-preenchimento: var(--text-primary);
+
+  font-variant-numeric: tabular-nums;
+}
+
+.meta + .meta {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-default);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nome {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.no-ritmo {
+  background: var(--border-default);
+  color: var(--text-secondary);
+}
+
+.atrasada {
+  background: color-mix(
+    in srgb,
+    var(--text-alert) 12%,
+    transparent
+  );
+
+  color: var(--text-alert);
+}
+
+.concluida {
+  background: var(--border-default);
+  color: var(--text-primary);
+}
+
+.detalhes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.valores strong {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.prazo {
+  color: var(--text-secondary);
+}

@@ -1,0 +1,64 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    gap: 16px;
+
+    background-color: var(--bg-card-default);
+    border: 1px solid var(--border-default);
+    border-radius: 12px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.titulo {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.lateral {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.conteudo {
+  flex: 1;
+  min-width: 0;
+}
+
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-top: 16px;
+  border-top: 1px solid var(--border-default);
+
+  font-size: 12px;
+}
+
+.rodapeInfo {
+  color: var(--text-secondary);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

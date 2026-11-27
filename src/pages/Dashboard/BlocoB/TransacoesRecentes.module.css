@@ -1,0 +1,95 @@
+
+.container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela th {
+  padding: 0 10px 10px 0;
+
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabela td {
+  padding: 10px 10px 10px 0;
+
+  border-top: 1px solid var(--border-default);
+
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tabela th:last-child,
+.tabela td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.descricao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--text-primary);
+}
+
+.icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+
+  border-radius: 8px;
+}
+
+.entrada {
+  color: var(--finance-income);
+}
+
+.saida {
+  color: var(--finance-expense);
+}
+
+.icone.entrada {
+  background: color-mix(
+    in srgb,
+    var(--finance-income) 15%,
+    transparent
+  );
+}
+
+.icone.saida {
+  background: color-mix(
+    in srgb,
+    var(--finance-expense) 15%,
+    transparent
+  );
+}
+
+.valor {
+  font-weight: 500;
+  text-align: right;
+}
+
+.tabela td.valor.entrada {
+  color: var(--finance-income);
+}
+
+.tabela td.valor.saida {
+  color: var(--finance-expense);
+}

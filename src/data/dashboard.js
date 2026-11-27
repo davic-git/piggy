@@ -86,3 +86,241 @@ export const sugestaoPatrono = {
     '.',
   ],
 }
+
+// BLOCO B 
+ //Entradas x saidas
+ export const fluxoMes = {
+  entradas: 845000,
+  saidas: 348000,
+ }
+
+ export const fluxoMesAnterior = {
+  entradas: 812500,
+  saidas: 397500,
+ }
+
+ //Histórico mensal de entradas e sídas
+ export const historicoFluxo = [
+  {
+    id: 'jun',
+    mes: 'jun.',
+    entradas: 720000,
+    saidas: 600000,
+  },
+  {
+    id: 'jul',
+    mes: 'jul.',
+    entradas: 735000,
+    saidas: 645000,
+  },
+  {
+    id: 'ago',
+    mes: 'ago.',
+    entradas: 710000,
+    saidas: 610000,
+  },
+  {
+    id: 'set',
+    mes: 'set.',
+    entradas: 810000,
+    saidas: 605000,
+  },
+  {
+    id: 'out',
+    mes: 'out.',
+    entradas: 830000,
+    saidas: 640000,
+  },
+  {
+    id: 'nov',
+    mes: 'nov. até 11',
+    ...fluxoMes
+  },
+ ]
+
+ //Faturas dos cartões
+export const faturas = [
+  {
+    id: 'nubank',
+    nome: 'Nubank',
+    valor: 241840,
+    limite: 1100000,
+    parcelasFuturas: 619800,
+    outrosCompromissos: 184000,
+    status: 'fechada',
+    vencimento: dia(12),
+  },
+  {
+    id: 'inter',
+    nome: 'Inter',
+    valor: 84230,
+    limite: 300000,
+    parcelasFuturas: 0,
+    status: 'aberta',
+    fechamento: dia(18),
+    vencimento: dia(25),
+  },
+  {
+    id: 'c6-bank',
+    nome: 'C6 Bank',
+    valor: 345607,
+    limite: 500000,
+    parcelasFuturas: 0,
+    status: 'aberta',
+    fechamento: dia(18),
+    vencimento: dia(25),
+  },
+]
+
+ //Metas financeiras
+ export const metas = [
+  {
+    id: 'viagem-chile',
+    nome: 'Viagem ao Chile',
+    guardado: 310000,
+    objetivo: 800000,
+    prazo: new Date(2027, 6, 31),
+    reserva: 'Viagem',
+    ritmo: 'no-ritmo',
+  },
+  {
+    id: 'carro',
+    nome: 'Carro',
+    guardado: 120000,
+    objetivo: 4000000,
+    prazo: new Date(2028, 11, 31),
+    reserva: 'Carro',
+    ritmo: 'atrasada',
+  },
+  {
+    id: 'notebook',
+    nome: 'Notebook',
+    guardado: 650000,
+    objetivo: 650000,
+    prazo: new Date(2026, 9, 31),
+    ritmo: 'no-ritmo',
+    dataConclusao: new Date(2026, 9, 20),
+  },
+ ]
+
+ //Reservas financeiras
+ export const reservas = [
+  {
+    id: 'emergencia',
+    nome: 'Emergência',
+    centavos: 800000,
+    variacaoMes: 0,
+    cor: 'principal',
+  },
+    {
+    id: 'viagem',
+    nome: 'Viagem',
+    centavos: 310000,
+    variacaoMes: 30000,
+    cor: 'secundaria',
+  },
+  {
+    id: 'carro',
+    nome: 'Carro',
+    centavos: 120000,
+    variacaoMes: 0,
+    cor: 'terciaria',
+  },
+ ]
+
+
+// Categorias e orçamento mensal
+export const categorias = [
+  {
+    id: 'moradia',
+    nome: 'Moradia',
+    centavos: 120000,
+    limite: 125000,
+  },
+  {
+    id: 'mercado',
+    nome: 'Mercado',
+    centavos: 82000,
+    limite: 140000,
+  },
+  {
+    id: 'delivery',
+    nome: 'Delivery',
+    centavos: 64000,
+    limite: 50000,
+  },
+  {
+    id: 'transporte',
+    nome: 'Transporte',
+    centavos: 41000,
+    limite: 60000,
+  },
+  {
+    id: 'lazer',
+    nome: 'Lazer',
+    centavos: 23000,
+    limite: 40000,
+  },
+  {
+    id: 'outras',
+    nome: 'Outras',
+    centavos: 18000,
+    limite: 85000,
+  },
+]
+
+// Transações recentes
+export const transacoes = [
+  {
+    id: 'ifood',
+    descricao: 'iFood',
+    categoria: 'Delivery',
+    conta: 'Nubank',
+    data: new Date(2026, 10, 11, 9, 12),
+    centavos: -5890,
+  },
+  {
+    id: 'pix-ana',
+    descricao: 'Pix recebido de Ana Souza',
+    categoria: 'Transferência',
+    conta: 'Inter',
+    data: new Date(2026, 10, 11, 8, 40),
+    centavos: 15000,
+  },
+  {
+    id: 'uber',
+    descricao: 'Uber',
+    categoria: 'Transporte',
+    conta: 'Nubank',
+    data: new Date(2026, 10, 10, 19, 5),
+    centavos: -2350,
+  },
+  {
+    id: 'supermercado',
+    descricao: 'Supermercado Guanabara',
+    categoria: 'Mercado',
+    conta: 'Inter',
+    data: new Date(2026, 10, 10, 12, 30),
+    centavos: -21200,
+  },
+  {
+    id: 'spotify',
+    descricao: 'Spotify',
+    categoria: 'Assinaturas',
+    conta: 'Nubank',
+    data: new Date(2026, 10, 9, 21, 10),
+    centavos: -2190,
+  },
+  {
+    id: 'salario',
+    descricao: 'Salário',
+    categoria: 'Renda',
+    conta: 'Inter',
+    data: new Date(2026, 10, 8, 10, 0),
+    centavos: 680000,
+  },
+]
+
+// Total de transações do mês informado
+// futuramente pela API.
+export const totalTransacoesMes = 42

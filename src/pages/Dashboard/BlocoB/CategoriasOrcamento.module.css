@@ -1,0 +1,103 @@
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.total {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.detalhe {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.categoria {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  font-size: 13px;
+}
+
+.nome {
+  color: var(--text-primary);
+}
+
+.valores {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.gasto {
+  color: var(--text-primary);
+}
+
+.acima {
+  color: var(--text-alert);
+}
+
+.orcamento {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 12px;
+  border-radius: 10px;
+
+  background: color-mix(
+    in srgb,
+    var(--bg-card-default) 75%,
+    var(--text-secondary)
+  8%
+  );
+
+  --barra-preenchimento: var(--text-primary);
+}
+
+.percentual {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.valorOrcamento {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.valorOrcamento strong {
+  font-weight: 500;
+  color: var(--text-primary);
+}

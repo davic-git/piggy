@@ -4,6 +4,8 @@ import Button from '../../components/ui/Button'
 import { formatarHoje } from '../../lib/datas'
 import { HOJE } from '../../data/dashboard'
 import BlocoA from './BlocoA/BlocoA'
+import BlocoB from './BlocoB/BlocoB'
+
 
 export default function Dashboard() {
   return (
@@ -23,7 +25,7 @@ export default function Dashboard() {
 
       <BlocoA />
 
-      {/* Bloco B entra na próxima aula */}
+      <BlocoB />
     </>
   )
 }
