@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Plus, Bell, Globe } from 'lucide-react'
 import styles from './Header.module.css'
+import ThemeToggle from '../../ui/ThemeToggle'
 
 // Provisório: a conversa com o Patrono ainda não existe.
 // Fica fora do componente para não ser recriada a cada render.
@@ -63,6 +64,8 @@ export default function Header({ title, subtitle, actions }) {
             <span className={styles.badge} aria-hidden="true">{NOTIFICACOES}</span>
           )}
         </button>
+
+        <ThemeToggle/>
 
         <button type="button" className={styles.iconBtn} aria-label="Idioma: Português (Brasil)">
           <Globe size={19} strokeWidth={1.8} aria-hidden="true" />

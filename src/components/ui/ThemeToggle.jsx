@@ -1,22 +1,33 @@
-import { useTheme } from '../../hooks/useTheme'
 
-export default function ThemeToggle({ className }) {
-  const { theme, alternar } = useTheme()
-  const escuro = theme === 'dark'
+import { useContext } from 'react'
+import { Sun, Moon } from 'lucide-react'
+import { ThemeContext } from '../../lib/theme-context'
+
+import styles from './ThemeToggle.module.css'
+
+export default function ThemeToggle({ compacto = false }) {
+  const { theme, alternar } = useContext(ThemeContext)
+
+  const temaEscuro = theme === 'dark'
+
+  const descricao = temaEscuro
+    ? 'Ativar tema claro'
+    : 'Ativar tema escuro'
 
   return (
     <button
       type="button"
-      className={className}
+      className={`${styles.botao} ${
+        compacto ? styles.compacto : ''
+      }`}
       onClick={alternar}
-      aria-pressed={escuro}
-      aria-label={
-        escuro
-          ? 'Tema escuro ativo. Mudar para o claro'
-          : 'Tema claro ativo. Mudar para o escuro'
-      }
+      aria-label={descricao}
+      title={descricao}
     >
-      {escuro ? 'Tema escuro' : 'Tema claro'}
+      {temaEscuro
+        ? <Sun size={19} strokeWidth={1.8} aria-hidden="true" />
+        : <Moon size={19} strokeWidth={1.8} aria-hidden="true" />
+      }
     </button>
   )
 }

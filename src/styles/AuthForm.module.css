@@ -1,0 +1,236 @@
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 400px;
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  font-family: 'Schibsted Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.subtitulo {
+  margin: 8px 0 4px;
+  color: var(--auth-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.campo input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+
+  background: var(--auth-panel);
+  color: var(--auth-text);
+
+  border: 1px solid var(--auth-input-border);
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.campo input::placeholder {
+  color: var(--auth-muted);
+}
+
+.campo input:focus {
+  outline: 2px solid var(--auth-muted);
+  outline-offset: 2px;
+}
+
+.campo input[aria-invalid="true"] {
+  border-color: var(--auth-error);
+  outline-color: var(--auth-error);
+}
+
+.labelLinha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.campoSenha {
+  position: relative;
+}
+
+.campoSenha input {
+  padding-right: 48px;
+}
+
+.botaoOlho {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+
+  background: transparent;
+  border: none;
+  color: var(--auth-muted);
+  cursor: pointer;
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--auth-text);
+  cursor: pointer;
+}
+
+.checkbox input[aria-invalid="true"] {
+  outline: 2px solid var(--auth-error);
+  outline-offset: 2px;
+}
+
+.botaoPrincipal,
+.botaoGoogle {
+  width: 100%;
+  min-height: 48px;
+
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.botaoPrincipal {
+  background: var(--auth-text);
+  color: var(--text-btn-primary);
+  border: none;
+}
+
+.botaoPrincipal:hover {
+  background: var(--text-btn-primary-hover)
+}
+
+.botaoPrincipal:active {
+  background: var(--text-btn-primary-pressed)
+}
+
+.botaoGoogle {
+  background: transparent;
+  color: var(--auth-text);
+  border: 1px solid var(--auth-input-border);
+}
+
+.botaoPrincipal:hover,
+.botaoGoogle:hover {
+  opacity: 0.85;
+}
+
+.link {
+  color: var(--auth-text);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.divisor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--auth-muted);
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.divisor::before,
+.divisor::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--auth-border);
+}
+
+.alternativa {
+  margin: 0;
+  text-align: center;
+  color: var(--auth-muted);
+  font-size: 14px;
+}
+
+.feedback {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.feedback:empty {
+  margin-top: -16px;
+}
+
+.feedback[data-estado="erro"] {
+  color: var(--auth-error);
+}
+
+.feedback[data-estado="info"] {
+  color: var(--auth-muted);
+}
+
+.feedback[data-estado="sucesso"] {
+  color: var(--auth-success);
+}
+
+.requisitos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  color: var(--auth-muted);
+  font-size: 12px;
+}
+
+.requisito {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.requisitoValido {
+  color: var(--auth-success);
+}

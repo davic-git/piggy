@@ -1,0 +1,26 @@
+import { useEffect,useState } from 'react'
+import { buscarBancos } from '../../services/bancos'
+import { MOEDAS,lerValor } from './calculos'
+import Dialogo from './Dialogo'
+import s from './Formulario.module.css'
+export default function ModalContaCartao({onClose,onSalvar}) {
+ const [tipo,setTipo]=useState('corrente'),[bancos,setBancos]=useState([]),[carregando,setCarregando]=useState(true),[erroApi,setErroApi]=useState(''),[tentativa,setTentativa]=useState(0),[busca,setBusca]=useState(''),[banco,setBanco]=useState(''),[manual,setManual]=useState(''),[identificador,setIdentificador]=useState(''),[moeda,setMoeda]=useState('BRL'),[limite,setLimite]=useState(''),[fechamento,setFechamento]=useState('5'),[vencimento,setVencimento]=useState('12'),[erro,setErro]=useState('')
+ useEffect(()=>{const ctrl=new AbortController();let ativo=true;buscarBancos({signal:ctrl.signal}).then(d=>{if(ativo){setBancos(d);setErroApi('')}}).catch(e=>{if(ativo)setErroApi(e.message)}).finally(()=>{if(ativo)setCarregando(false)});return()=>{ativo=false;ctrl.abort()}},[tentativa])
+ const chave=b=>String(b.ispb??b.code), resultados=bancos.filter(b=>`${b.name} ${b.fullName??''} ${b.code??''}`.toLowerCase().includes(busca.toLowerCase()))
+ function enviar(e){e.preventDefault();const b=bancos.find(b=>chave(b)===banco),instituicao=banco==='manual'?manual.trim():b?.name;const valorLimite=tipo==='cartao'?lerValor(limite,moeda):null
+ if(!instituicao){setErro('Selecione ou informe uma instituição.');return}
+ if(tipo==='cartao'&&(!/^\d{4}$/.test(identificador)||valorLimite===null||!Number.isInteger(+fechamento)||+fechamento<1||+fechamento>31||!Number.isInteger(+vencimento)||+vencimento<1||+vencimento>31)){setErro('Informe quatro dígitos, limite positivo e dias válidos.');return}
+ onSalvar({id:crypto.randomUUID(),instituicao,tipo,identificador:identificador.trim()||moeda,moeda,manual:true,ultimaAtualizacao:null,bancoCodigo:b?.code??null,bancoIspb:b?.ispb??null,...(tipo==='cartao'?{limite:valorLimite,fechamento:+fechamento,vencimento:+vencimento}:{})})}
+ return <Dialogo titulo="Adicionar cartão ou conta" onClose={onClose}><form className={s.form} onSubmit={enviar}>
+ <div className={s.segmentos}><button type="button" aria-pressed={tipo!=='cartao'} onClick={()=>{setTipo('corrente');setIdentificador('')}}>Conta bancária</button><button type="button" aria-pressed={tipo==='cartao'} onClick={()=>{setTipo('cartao');setIdentificador('')}}>Cartão de crédito</button></div>
+ <label>Buscar instituição<input value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Nome ou código do banco"/></label>
+ <label>Instituição financeira<select required value={banco} onChange={e=>setBanco(e.target.value)}><option value="">Selecione uma instituição</option><option value="manual">Outra instituição — manual</option>{bancos.filter(b=>resultados.includes(b)||chave(b)===banco).map(b=><option key={chave(b)} value={chave(b)}>{b.code!=null?`${String(b.code).padStart(3,'0')} — `:''}{b.name}</option>)}</select></label>
+ <p className={s.nota} role="status">{carregando?'Carregando instituições da BrasilAPI…':erroApi?`Consulta indisponível: ${erroApi}. Você pode cadastrar manualmente.`:`${resultados.length} instituições disponíveis · BrasilAPI`}</p>
+ {erroApi&&<button type="button" className={s.secundario} onClick={()=>{setCarregando(true);setErroApi('');setTentativa(n=>n+1)}}>Tentar novamente</button>}
+ {banco==='manual'&&<label>Nome da instituição<input required value={manual} onChange={e=>setManual(e.target.value)}/></label>}
+ <label>Moeda<select value={moeda} onChange={e=>setMoeda(e.target.value)}>{MOEDAS.map(m=><option key={m}>{m}</option>)}</select></label>
+ {tipo==='cartao'?<><label>Últimos quatro dígitos<input required inputMode="numeric" pattern="[0-9]{4}" maxLength={4} value={identificador} onChange={e=>setIdentificador(e.target.value)} placeholder="4417"/></label><label>Limite total<input required inputMode="decimal" value={limite} onChange={e=>setLimite(e.target.value)} placeholder="1000,00"/></label><div className={s.row}><label>Dia de fechamento<input required type="number" min="1" max="31" value={fechamento} onChange={e=>setFechamento(e.target.value)}/></label><label>Dia de vencimento<input required type="number" min="1" max="31" value={vencimento} onChange={e=>setVencimento(e.target.value)}/></label></div></>:<><label>Tipo de conta<select value={tipo} onChange={e=>setTipo(e.target.value)}><option value="corrente">Conta corrente</option><option value="poupanca">Poupança</option><option value="pagamento">Conta de pagamento</option><option value="internacional">Conta internacional</option></select></label><label>Identificação (opcional)<input value={identificador} maxLength={30} onChange={e=>setIdentificador(e.target.value)} placeholder="Ex.: 0932"/></label></>}
+ <p className={s.nota}>Cadastro manual. A BrasilAPI só fornece a lista de instituições; nenhuma conta será conectada ao banco.</p>{erro&&<p role="alert" className={s.erro}>{erro}</p>}
+ <div className={s.acoes}><button type="button" className={s.secundario} onClick={onClose}>Cancelar</button><button className={s.primario} type="submit">Adicionar {tipo==='cartao'?'cartão':'conta'}</button></div>
+ </form></Dialogo>
+}
