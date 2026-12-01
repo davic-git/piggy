@@ -1,10 +1,5 @@
 {
-    "redirects": [
-        {
-            "source": "/" ,
-            "destination" : "/src/pages/Dashboard/Dashboard.tsx",
-            "permanent": true
-
-        }
+    "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
     ]
 }
