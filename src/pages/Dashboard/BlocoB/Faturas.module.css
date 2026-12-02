@@ -15,7 +15,7 @@
 
 .fatura + .fatura {
   padding-top: 16px;
-  border-top: 1px solid var(--border-default);
+  border-top: 1px solid var(--border-color-default);
 }
 
 .header {
@@ -29,7 +29,7 @@
 .nome {
   font-size: 14px;
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--text);
 }
 
 .status {
@@ -45,7 +45,7 @@
 .valor {
   font-size: 20px;
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--text);
   line-height: 1.2;
 }
 

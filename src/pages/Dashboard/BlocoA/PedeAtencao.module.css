@@ -136,3 +136,20 @@
   line-height: 20px;
   color: var(--a-texto-2);
 }
+
+@media (max-width: 768px) {
+  .coluna { flex: none; width: 100%; padding: 20px; border-left: 0; border-top: 1px solid var(--a-linha); }
+}
+@media (max-width: 430px) {
+  .coluna { padding: 16px 14px; }
+}
+
+@media (max-width: 430px) {
+  .topo { flex-wrap: wrap; gap: 6px; }
+  .titulo { font-size: 16px; }
+  .alerta { gap: 7px; padding-left: 10px; }
+  .icone { flex-shrink: 0; }
+  .corpo { overflow-wrap: anywhere; }
+  .alertaTitulo { font-size: 13px; }
+  .dispensar { width: 40px; }
+}

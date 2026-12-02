@@ -1,5 +1,5 @@
 import { useState,useRef,useEffect } from 'react'
-import { LockKeyhole } from 'lucide-react'
+import { IconeSeguranca } from '../../components/icons/Icones'
 import { MOEDAS,TIPOS,escala,lerValor,dataValida,converter,formatarValor,obterNomeConta,sinal } from './calculos'
 import { buscarCotacao } from '../../services/cambio'
 import Dialogo from './Dialogo'
@@ -23,7 +23,7 @@ export default function PainelLancamento({transacao,contas,categorias,contaInici
  return <Dialogo titulo={nova?'Nova transação':t.descricao} lateral onClose={onClose}><form className={s.form} onSubmit={enviar}>
  {!nova&&<p className={s.nota}>{importada?'🔒 Importada de extrato (ou exemplo)':'Criada por você'}</p>}
  <div className={s.valorBox}><span className={s.nota}>Valor em BRL</span><strong>{ocultar?'••••':convertido===null?'—':`${moeda==='BRL'?'':'≈ '}${sinal({tipo})>0?'+':'−'}${formatarValor(convertido)}`}</strong>{moeda!=='BRL'&&<p className={s.nota}>{ocultar?'••••':`Original: ${n===null?'—':formatarValor(n,moeda)} · ${cotacao>0?`1 ${moeda} = ${cotacao} BRL`: 'Sem cotação'}`}<br/>{fonte||'Cotação de referência'}{dataCotacao&&` · ${dataCotacao}`}. Não é o valor confirmado pelo banco.</p>}</div>
- {importada?<><div className={s.aviso}><LockKeyhole size={17}/>Valor, data e descrição do extrato não podem ser editados. Categoria e observação ficam no Piggy.</div><dl className={s.dados}><div><dt>Conta</dt><dd>{obterNomeConta(contas,contaId)}</dd></div><div><dt>Data e hora</dt><dd>{data} · {hora}</dd></div><div><dt>Tipo</dt><dd>{TIPOS[tipo]}</dd></div></dl></>:<>
+ {importada?<><div className={s.aviso}><IconeSeguranca size={17}/>Valor, data e descrição do extrato não podem ser editados. Categoria e observação ficam no Piggy.</div><dl className={s.dados}><div><dt>Conta</dt><dd>{obterNomeConta(contas,contaId)}</dd></div><div><dt>Data e hora</dt><dd>{data} · {hora}</dd></div><div><dt>Tipo</dt><dd>{TIPOS[tipo]}</dd></div></dl></>:<>
  <label>Descrição<input required value={descricao} onChange={e=>setDescricao(e.target.value)}/></label>
  <label>Tipo<select value={tipo} onChange={e=>{setTipo(e.target.value);if(e.target.value==='transferencia')setCategoria('Transferência');else if(categoria==='Transferência')setCategoria('Outros')}}>{Object.entries(TIPOS).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
  <div className={s.row}><label>Moeda<select value={moeda} onChange={e=>trocarMoeda(e.target.value)}>{MOEDAS.map(m=><option key={m}>{m}</option>)}</select></label><label>Valor<input required inputMode="decimal" value={valor} onChange={e=>setValor(e.target.value)} placeholder="0,00"/></label></div>

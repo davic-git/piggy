@@ -25,7 +25,7 @@
 .tabela td {
   padding: 10px 10px 10px 0;
 
-  border-top: 1px solid var(--border-default);
+  border-top: 1px solid var(--border-color-default);
 
   color: var(--text-secondary);
   white-space: nowrap;
@@ -42,7 +42,7 @@
   align-items: center;
   gap: 8px;
 
-  color: var(--text-primary);
+  color: var(--text);
 }
 
 .icone {
@@ -92,4 +92,20 @@
 
 .tabela td.valor.saida {
   color: var(--finance-expense);
+}
+
+.listaMobile { display: none; }
+@media (max-width: 768px) {
+  .container { display: none; }
+  .listaMobile { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+  .itemMobile { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 64px; padding-block: 9px; font-variant-numeric: tabular-nums; }
+  .itemMobile + .itemMobile { border-top: 1px solid var(--border-color-default); }
+  .infoMobile { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .nomeMobile { color: var(--text); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+  .detalheMobile { font-size: 11px; line-height: 1.4; color: var(--text-secondary); overflow-wrap: anywhere; }
+  .itemMobile .valor { white-space: nowrap; font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .itemMobile { gap: 6px; }
+  .itemMobile .valor { font-size: 11px; }
 }

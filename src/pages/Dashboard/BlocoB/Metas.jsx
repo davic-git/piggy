@@ -1,5 +1,5 @@
 
-import { Check } from 'lucide-react'
+import { IconeMarcar } from '../../../components/icons/Icones'
 
 import Card from '../../../components/ui/Card'
 import Valor from '../../../components/ui/Valor'
@@ -69,7 +69,7 @@ export default function Metas({ className }) {
                   className={`${styles.status} ${styles[estado]}`}
                 >
                   {estado === 'concluida' && (
-                    <Check size={12} />
+                    <IconeMarcar size={12} />
                   )}
 
                   {textosEstado[estado]}

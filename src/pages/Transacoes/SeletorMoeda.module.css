@@ -1,1 +1,10 @@
 .linha{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--text-secondary)}.grupo{display:flex;gap:3px;padding:3px;border:1px solid var(--border-color-strong);border-radius:11px;background:var(--bg-card-default)}.grupo button{padding:8px 12px;border:0;border-radius:7px;background:transparent;color:var(--text);font:500 12px var(--font-body);cursor:pointer}.grupo button[aria-pressed=true]{background:var(--bg-btn-primary);color:var(--text-btn-primary)}.grupo button:focus-visible{outline:2px solid var(--focus-color)}.info{flex-basis:100%;text-align:right}.info button{border:0;background:transparent;color:var(--text-link);text-decoration:underline;cursor:pointer;font:inherit}
+
+
+@media(max-width:768px){
+ .linha{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;min-width:0}
+ .grupo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;min-width:0}
+ .grupo button{min-width:0;min-height:44px;padding:8px 2px;text-align:center}
+ .info{text-align:left;overflow-wrap:anywhere;line-height:1.5}
+ .info button{min-height:32px}
+}

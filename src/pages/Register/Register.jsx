@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Circle, CheckCircle2 } from 'lucide-react'
+import { IconeCirculo, IconeConcluido } from '../../components/icons/Icones'
 
 import AuthLayout from '../../components/auth/AuthLayout'
 import CampoSenha from '../../components/auth/CampoSenha'
@@ -229,8 +229,8 @@ export default function Cadastro() {
               }`}
             >
               {requisitos.tamanhoValido
-                ? <CheckCircle2 size={13} />
-                : <Circle size={13} />}
+                ? <IconeConcluido size={13} />
+                : <IconeCirculo size={13} />}
 
               8 caracteres ou mais
             </li>
@@ -243,8 +243,8 @@ export default function Cadastro() {
               }`}
             >
               {requisitos.letrasENumeros
-                ? <CheckCircle2 size={13} />
-                : <Circle size={13} />}
+                ? <IconeConcluido size={13} />
+                : <IconeCirculo size={13} />}
 
               Letras e números
             </li>
@@ -257,8 +257,8 @@ export default function Cadastro() {
               }`}
             >
               {requisitos.diferenteDoEmail
-                ? <CheckCircle2 size={13} />
-                : <Circle size={13} />}
+                ? <IconeConcluido size={13} />
+                : <IconeCirculo size={13} />}
 
               Diferente do seu e-mail
             </li>

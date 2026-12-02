@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { TriangleAlert, Info, CircleCheck, X } from 'lucide-react'
+import { IconeAlerta, IconeConcluido, IconeFechar, IconeInfo } from '../../../components/icons/Icones'
 import TextoRico from '../../../components/ui/TextoRico'
 import CartaoPatrono from './CartaoPatrono'
 import styles from './PedeAtencao.module.css'
@@ -65,12 +65,12 @@ export default function PedeAtencao({
 // Um componente pequeno no MESMO arquivo: só faz sentido dentro do PedeAtencao.
 function Alerta({ alerta, resolvido, onDispensar, onMarcarPago }) {
   const grave = alerta.nivel === 'grave' && !resolvido
-  const Icone = resolvido ? CircleCheck : grave ? TriangleAlert : Info
+  const Icone = resolvido ? IconeConcluido : grave ? IconeAlerta : IconeInfo
 
   return (
     <li className={`${styles.alerta} ${grave ? styles.grave : ''}`}>
       <span className={styles.icone}>
-        <Icone size={17} strokeWidth={1.8} aria-hidden="true" />
+        <Icone size={17} aria-hidden="true" />
       </span>
 
       <div className={styles.corpo}>
@@ -100,7 +100,7 @@ function Alerta({ alerta, resolvido, onDispensar, onMarcarPago }) {
         onClick={onDispensar}
         aria-label={`Dispensar alerta: ${alerta.titulo}`}
       >
-        <X size={16} strokeWidth={1.8} aria-hidden="true" />
+        <IconeFechar size={16} aria-hidden="true" />
       </button>
     </li>
   )

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useSyncExternalStore } from 'react'
 import SaldoPrevisto from './SaldoPrevisto'
 import ProximosVencimentos from './ProximosVencimentos'
 import PedeAtencao from './PedeAtencao'
@@ -21,7 +21,18 @@ import styles from './BlocoA.module.css'
 // pagar um vencimento muda o saldo (coluna 1), tira o item da lista (coluna 2)
 // e resolve o alerta ligado a ele (coluna 3). Estado fica no ancestral
 // comum mais próximo de quem precisa dele.
+function subscribeMobile(callback) {
+  const media = window.matchMedia('(max-width: 768px)')
+  media.addEventListener('change', callback)
+  return () => media.removeEventListener('change', callback)
+}
+
+function isMobile() {
+  return window.matchMedia('(max-width: 768px)').matches
+}
+
 export default function BlocoA() {
+  const mobile = useSyncExternalStore(subscribeMobile, isMobile, () => false)
   // Guardamos só o MÍNIMO: quais ids foram pagos/dispensados.
   const [pagos, setPagos] = useState([])
   const [alertasDispensados, setAlertasDispensados] = useState([])
@@ -56,9 +67,8 @@ export default function BlocoA() {
 
   const nomeDoUltimo = vencimentos.find((v) => v.id === ultimoPago)?.nome
 
-  return (
-    <section className={styles.bloco} aria-label="Como estou e o que vem pela frente">
-      <SaldoPrevisto
+  const saldoCard = (
+      <SaldoPrevisto key="saldo"
         saldo={saldo}
         historico={historico}
         vencimentos={pendentes}
@@ -68,9 +78,10 @@ export default function BlocoA() {
         fim={FIM_DO_MES}
       />
 
-      <ProximosVencimentos vencimentos={pendentes} hoje={HOJE} onMarcarPago={marcarComoPago} />
-
-      <PedeAtencao
+  )
+  const vencimentosCard = <ProximosVencimentos key="vencimentos" vencimentos={pendentes} hoje={HOJE} onMarcarPago={marcarComoPago} />
+  const alertasCard = (
+      <PedeAtencao key="alertas"
         alertas={alertas}
         pagos={pagos}
         dispensados={alertasDispensados}
@@ -80,6 +91,11 @@ export default function BlocoA() {
         onDispensarSugestao={() => setPatronoDispensado(true)}
       />
 
+  )
+
+  return (
+    <section className={styles.bloco} aria-label="Como estou e o que vem pela frente">
+      {[saldoCard, ...(mobile ? [alertasCard, vencimentosCard] : [vencimentosCard, alertasCard])]}
       {nomeDoUltimo && (
         <Toast mensagem={`${nomeDoUltimo} marcado como pago.`} acao="Desfazer" onAcao={desfazer} />
       )}

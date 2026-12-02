@@ -1,1 +1,27 @@
 .pagina{display:flex;flex-direction:column;gap:18px;width:100%;min-width:0;color:var(--text);font-family:var(--font-body)}.acoes{display:flex;gap:8px;flex-wrap:wrap}.primario,.secundario{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:12px;font:500 13px var(--font-body);white-space:nowrap;cursor:pointer}.primario{border:0;background:var(--bg-btn-primary);color:var(--text-btn-primary)}.primario:hover{background:var(--bg-btn-primary-hover)}.secundario{border:1px solid var(--border-btn-secondary);background:var(--bg-btn-secondary);color:var(--text-btn-secondary)}.secundario:hover{background:var(--bg-btn-secondary-hover)}.filtros{display:flex;flex-direction:column;gap:8px}.auxiliar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--text-secondary)}.auxiliar button{border:0;background:transparent;color:var(--text-link);font:inherit;text-decoration:underline;cursor:pointer}.mensagem{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--border-color-default);background:var(--bg-card-elevated);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text)}.mensagem button{background:none;color:var(--text-secondary);border:0;cursor:pointer;font-size:20px}.pagina button:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px}
+
+
+/* Desktop: mantém os filtros e moedas próximos como antes. */
+.contas,.moedas{min-width:0}
+.moedas{margin-top:-10px}
+@media(max-width:768px){
+ .pagina{gap:24px}
+ .pagina>header{order:-3}
+ .filtros{order:-2;min-width:0}
+ .contas{order:-1}
+ .moedas{margin-top:0}
+ .acoes{flex:1 1 auto;min-width:0;flex-wrap:nowrap;gap:4px;align-items:stretch}
+ .acoes>button{flex:1 1 0;min-width:76px;min-height:52px;height:auto;flex-direction:column;gap:4px;padding:6px 4px;font-size:11px;line-height:14px;white-space:normal;text-align:center}
+ .acoes>button svg{flex-shrink:0}
+ /* O chip ativo já identifica a conta selecionada. */
+ .contas p{display:none}
+ /* Aviso de dados locais preservado, com menos destaque visual. */
+ .auxiliar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;font-size:11px;line-height:1.4}
+ .auxiliar span{min-width:0;overflow-wrap:anywhere}
+ .auxiliar button{min-height:44px;padding:0 4px;text-align:right;white-space:nowrap}
+ .mensagem{overflow-wrap:anywhere;padding:10px;font-size:12px}
+}
+@media(max-width:430px){
+ .pagina{gap:22px}
+ .acoes>button{min-width:70px}
+}

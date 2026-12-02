@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { IconeNova } from '../../../components/icons/Icones'
 import TextoRico from '../../../components/ui/TextoRico'
 import styles from './CartaoPatrono.module.css'
 
@@ -15,7 +15,7 @@ export default function CartaoPatrono({ sugestao, onDispensar }) {
       <div className={styles.faixa} />
       <div className={styles.conteudo}>
         <div className={styles.topo}>
-          <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
+          <IconeNova size={14} aria-hidden="true" />
           <p className={styles.rotulo}>Sugestão</p>
           <p className={styles.assinatura}>Patrono</p>
         </div>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
+import { IconeAvancar } from '../icons/Icones'
 import styles from './Card.module.css'
 
 export default function Card ({
@@ -33,7 +33,7 @@ export default function Card ({
                     {link && (
                         <Link to={link.to} className={styles.link}>
                             {link.texto}
-                            <ChevronRight size={14}/>
+                            <IconeAvancar size={14}/>
                         </Link>
                     )}
                 </footer>

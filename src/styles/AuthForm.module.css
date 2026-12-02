@@ -234,3 +234,29 @@
 .requisitoValido {
   color: var(--auth-success);
 }
+
+.labelLinha .link {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+@media (max-width: 480px) {
+  .titulo {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .formulario {
+    gap: 16px;
+  }
+
+  .painelEsquerdo {
+    padding: 24px 20px;
+  }
+
+  .conteudo {
+    padding: 32px 0;
+    align-items: center;
+  }
+}

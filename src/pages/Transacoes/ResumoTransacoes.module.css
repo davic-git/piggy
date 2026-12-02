@@ -1,1 +1,14 @@
 .card{background:var(--bg-card-default);border:1px solid var(--border-color-default);border-radius:16px;padding:18px 22px}.grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:14px}.grid>div{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}.grid>div:not(:first-child){border-left:1px solid var(--border-color-default);padding-left:16px}.grid strong{font-size:14px;font-weight:600}.grid small,.notas{font-size:12px;color:var(--text-secondary);line-height:1.6}.grid .valor{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.notas{border-top:1px solid var(--border-color-default);margin-top:14px;padding-top:10px}.notas strong{color:var(--text-alert)}@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.grid>div:not(:first-child){padding-left:0;border:0}}
+
+
+@media(max-width:768px){
+ .card{padding:12px;min-width:0}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}
+ .grid>.contexto{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+ .contexto small{text-align:right}
+ .grid strong{font-size:12px}.grid small{font-size:11px;line-height:1.4}
+ .grid .valor{font-size:clamp(12px,3.3vw,16px);line-height:1.35;overflow-wrap:anywhere;letter-spacing:-.02em}
+ .contaResumo,.liquidas{display:none}
+ .notas{font-size:11px;margin-top:10px;padding-top:8px;line-height:1.5;overflow-wrap:anywhere}
+ .origens{display:block;margin-top:3px}
+}

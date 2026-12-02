@@ -1,35 +1,32 @@
-import {
-  House, ChartNoAxesColumn, CreditCard, FileText, ChartPie,
-  Repeat, PiggyBank, Target, Settings, CircleHelp,
-} from 'lucide-react'
+import { IconeAjuda, IconeAjustes, IconeAnalises, IconeCategorias, IconeFaturas, IconeMetas, IconePainel, IconeRecorrentes, IconeReservas, IconeTransacoes } from '../../icons/Icones'
 
 export const navGroups = [
   {
     title: 'Visão geral',
     items: [
-      { label: 'Dashboard', to: '/', icon: House },
-      { label: 'Análises', to: '/analises', icon: ChartNoAxesColumn },
+      { label: 'Dashboard', to: '/', icon: IconePainel },
+      { label: 'Análises', to: '/analises', icon: IconeAnalises },
     ],
   },
   {
     title: 'Finanças',
     items: [
-      { label: 'Transações', to: '/transacoes', icon: CreditCard },
-      { label: 'Faturas', to: '/faturas', icon: FileText },
-      { label: 'Categorias', to: '/categorias', icon: ChartPie },
-      { label: 'Recorrentes', to: '/recorrentes', icon: Repeat },
+      { label: 'Transações', to: '/transacoes', icon: IconeTransacoes },
+      { label: 'Faturas', to: '/faturas', icon: IconeFaturas },
+      { label: 'Categorias', to: '/categorias', icon: IconeCategorias },
+      { label: 'Recorrentes', to: '/recorrentes', icon: IconeRecorrentes },
     ],
   },
   {
     title: 'Planejamento',
     items: [
-      { label: 'Piggy', to: '/piggy', icon: PiggyBank },
-      { label: 'Metas', to: '/metas', icon: Target },
+      { label: 'Piggy', to: '/piggy', icon: IconeReservas },
+      { label: 'Metas', to: '/metas', icon: IconeMetas },
     ],
   },
 ]
 
 export const footerItems = [
-  { label: 'Configurações', to: '/configuracoes', icon: Settings },
-  { label: 'Ajuda', to: '/ajuda', icon: CircleHelp },
+  { label: 'Configurações', to: '/configuracoes', icon: IconeAjustes },
+  { label: 'Ajuda', to: '/ajuda', icon: IconeAjuda },
 ]

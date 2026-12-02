@@ -32,3 +32,7 @@
   outline: 2px solid var(--a-texto);
   outline-offset: 2px;
 }
+
+@media (max-width: 768px) {
+  .bloco { flex-direction: column; flex-wrap: nowrap; min-width: 0; width: 100%; }
+}

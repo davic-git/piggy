@@ -1,1 +1,11 @@
 .dialogo{position:fixed;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:24px;border:1px solid var(--border-color-default);border-radius:16px;background:var(--bg-modal);color:var(--text);box-shadow:0 12px 40px var(--bg-overlay);overflow:auto;font-family:var(--font-body)}.dialogo::backdrop{background:var(--modal-overlay)}.lateral{inset:0 0 0 auto;margin:0;width:min(420px,100%);height:100dvh;max-height:none;border-radius:0;border-width:0 0 0 1px}.lateral::backdrop{background:transparent}.cabecalho{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.cabecalho h2{font:600 19px var(--font-display);margin:0}.cabecalho button{display:grid;place-items:center;background:transparent;color:var(--icon-secondary);border:0;padding:8px;cursor:pointer;border-radius:8px}.cabecalho button:hover{background:var(--bg-card-hover)}.dialogo button:focus-visible,.dialogo input:focus-visible,.dialogo select:focus-visible,.dialogo textarea:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px}
+
+
+@media(max-width:768px){
+ .dialogo{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding:16px;overscroll-behavior:contain}
+ .lateral{inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px))}
+ .lateral::backdrop{background:var(--modal-overlay)}
+ .cabecalho{gap:8px;margin-bottom:16px}
+ .cabecalho h2{min-width:0;overflow-wrap:anywhere}
+ .cabecalho button{flex-shrink:0;width:44px;height:44px}
+}

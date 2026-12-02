@@ -19,3 +19,44 @@
   flex-direction: column;
   gap: 22px;
 }
+
+/* A Sidebar continua sendo um item flex do AppLayout no desktop. */
+.desktopSidebar {
+  display: contents;
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  padding: 0;
+  width: min(320px, calc(100% - 32px));
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  background: var(--bg-sidebar);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.drawer::backdrop {
+  background: rgb(18 26 35 / 55%);
+}
+
+@media (max-width: 768px) {
+  .desktopSidebar { display: none; }
+  .main {
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(116px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+  }
+  .content { gap: 16px; min-width: 0; }
+}
+
+@media (max-width: 430px) {
+  .main {
+    padding-inline: 12px;
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+  }
+  .content { gap: 14px; }
+}

@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-import { Eye, EyeOff } from 'lucide-react'
+import { IconeMostrar, IconeOcultar } from '../icons/Icones'
 
 import styles from '../../styles/AuthForm.module.css'
 
@@ -40,8 +40,8 @@ export default function CampoSenha({
         )}
       >
         {mostrarSenha
-          ? <EyeOff size={18} />
-          : <Eye size={18} />}
+          ? <IconeOcultar size={18} />
+          : <IconeMostrar size={18} />}
       </button>
     </div>
   )

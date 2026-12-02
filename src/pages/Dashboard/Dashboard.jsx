@@ -1,4 +1,4 @@
-import { ChevronDown, Plus } from 'lucide-react'
+import { IconeAbrir, IconeNova } from '../../components/icons/Icones'
 import Header from '../../components/layout/Header/Header'
 import Button from '../../components/ui/Button'
 import { formatarHoje } from '../../lib/datas'
@@ -17,8 +17,8 @@ export default function Dashboard() {
         subtitle={formatarHoje(HOJE)}
         actions={
           <>
-            <Button iconRight={ChevronDown}>Este mês</Button>
-            <Button variant="primary" icon={Plus}>Nova transação</Button>
+            <Button iconRight={IconeAbrir}>Este mês</Button>
+            <Button variant="primary" icon={IconeNova}>Nova transação</Button>
           </>
         }
       />

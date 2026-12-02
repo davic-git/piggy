@@ -163,4 +163,30 @@
     flex-direction: column;
     align-items: flex-start;
   }
+    .header {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .logo img {
+    width: 88px;
+  }
+
+  .acoesHeader {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .idioma {
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .idioma select {
+    font-size: 11px;
+    max-width: 120px;
+  }
 }

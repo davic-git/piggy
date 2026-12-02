@@ -8,6 +8,8 @@ import EntradasSaidas from './EntradasSaidas'
 
 export default function BlocoB() {
     return (
+        <>
+        <h2 className={styles.tituloMobile}>Seus módulos</h2>
         <div className={styles.bloco}>
             <EntradasSaidas className={styles.span8} />
 
@@ -22,5 +24,6 @@ export default function BlocoB() {
             <Metas className={styles.span6} />
 
         </div>
+        </>
     )
 }

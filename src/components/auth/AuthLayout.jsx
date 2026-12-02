@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { ThemeContext } from '../../lib/theme-context'
 
-import { Globe, LockKeyhole } from 'lucide-react'
+import { IconeIdioma, IconeSeguranca } from '../icons/Icones'
 import { Link } from    'react-router-dom'
 
 import logoLight from '../../assets/brand/piggy-logo-light.svg'
@@ -31,7 +31,7 @@ export default function AuthLayout({ children }) {
                         <ThemeToggle compacto/>
 
                         <div className={styles.idioma}>
-                            <Globe size={14}/>
+                            <IconeIdioma size={14}/>
 
                             <select aria-label="idioma">
                                 <option value="pt-BR">
@@ -46,7 +46,7 @@ export default function AuthLayout({ children }) {
 
                 <footer className={styles.footer}>
                     <span className={styles.seguranca}>
-                        <LockKeyhole size={14} />
+                        <IconeSeguranca size={14} />
                         O Piggy nunca pede a senha do seu banco.
                     </span>
                 </footer>

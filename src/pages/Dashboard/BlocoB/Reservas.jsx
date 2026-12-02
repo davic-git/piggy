@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { IconeNova } from '../../../components/icons/Icones'
 
 import Card from '../../../components/ui/Card'
 import Button from '../../../components/ui/Button'
@@ -25,7 +25,7 @@ export default function Reservas({ className }) {
         <Card
         titulo="Reservas"
         lateral={
-            <Button icon={Plus}>Guardar</Button>
+            <Button icon={IconeNova}>Guardar</Button>
         }
         rodapeInfo={`${reservas.length} ${
             reservas.length === 1 ? 'reserva' : 'reservas'
@@ -38,7 +38,7 @@ export default function Reservas({ className }) {
     >
         <div className={styles.conteudo}>
             <div className={styles.resumo}>
-                <div className="styles total">
+                <div className={styles.total}>
                     <Valor centavos={total}></Valor>
                 </div>
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Eye, EyeOff, Info } from 'lucide-react'
+import { IconeInfo, IconeMostrar, IconeOcultar } from '../../../components/icons/Icones'
 import Valor from '../../../components/ui/Valor'
 import { useValoresOcultos } from '../../../hooks/useValoresOcultos'
 import { diaEMes } from '../../../lib/datas'
@@ -29,7 +29,7 @@ export default function SaldoPrevisto({ saldo, historico, vencimentos, receitas,
           aria-pressed={ocultos}
           aria-label="Ocultar valores"
         >
-          {ocultos ? <EyeOff size={19} strokeWidth={1.8} /> : <Eye size={19} strokeWidth={1.8} />}
+          {ocultos ? <IconeOcultar size={19} /> : <IconeMostrar size={19} />}
         </button>
       </div>
 
@@ -68,7 +68,7 @@ export default function SaldoPrevisto({ saldo, historico, vencimentos, receitas,
           aria-expanded={verConta}
           aria-controls="como-calculamos"
         >
-          <Info size={16} strokeWidth={1.8} aria-hidden="true" />
+          <IconeInfo size={16} aria-hidden="true" />
           <span>Como calculamos</span>
         </button>
         <button type="button" className={styles.linkBotao} onClick={() => setVerTabela((v) => !v)}>

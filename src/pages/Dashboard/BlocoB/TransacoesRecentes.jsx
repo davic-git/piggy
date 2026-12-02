@@ -1,8 +1,5 @@
 
-import {
-  ArrowUpRight,
-  ArrowDownLeft,
-} from 'lucide-react'
+import { IconeEntrada, IconeSaida } from '../../../components/icons/Icones'
 
 import Card from '../../../components/ui/Card'
 import Valor from '../../../components/ui/Valor'
@@ -80,8 +77,8 @@ export default function TransacoesRecentes({ className }) {
               const entrada = transacao.centavos > 0
 
               const Icone = entrada
-                ? ArrowDownLeft
-                : ArrowUpRight
+                ? IconeEntrada
+                : IconeSaida
 
               const tipo = entrada
                 ? styles.entrada
@@ -124,6 +121,24 @@ export default function TransacoesRecentes({ className }) {
           </tbody>
         </table>
       </div>
+      <ul className={styles.listaMobile} aria-label="Transações recentes">
+        {recentes.map((transacao) => {
+          const entrada = transacao.centavos > 0
+          const Icone = entrada ? IconeEntrada : IconeSaida
+          const tipo = entrada ? styles.entrada : styles.saida
+          return (
+            <li key={transacao.id} className={styles.itemMobile}>
+              <span className={`${styles.icone} ${tipo}`} aria-hidden="true"><Icone size={15} /></span>
+              <div className={styles.infoMobile}>
+                <span className={styles.nomeMobile}>{transacao.descricao}</span>
+                <span className={styles.detalheMobile}>{transacao.categoria} · {transacao.conta}</span>
+                <span className={styles.detalheMobile}>{formatarQuando(transacao.data, HOJE)}</span>
+              </div>
+              <span className={`${styles.valor} ${tipo}`}><Valor centavos={transacao.centavos} sinal={true} /></span>
+            </li>
+          )
+        })}
+      </ul>
     </Card>
   )
 }

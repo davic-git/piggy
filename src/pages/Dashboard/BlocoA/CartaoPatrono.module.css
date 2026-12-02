@@ -83,3 +83,9 @@
   color: var(--a-texto-2);
 }
 .dispensar:hover { color: var(--a-texto); }
+
+@media (max-width: 430px) {
+  .conteudo { padding: 12px; }
+  .texto { font-size: 14px; line-height: 21px; }
+  .botao, .dispensar { min-height: 44px; height: auto; }
+}

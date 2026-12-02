@@ -1,1 +1,38 @@
 .card{border:1px solid var(--border-color-default);border-radius:16px;background:var(--bg-card-default);padding:12px;min-width:0}.scroll{overflow-x:auto}.tabela{border-collapse:collapse;width:100%;min-width:680px;font-size:13px;color:var(--text)}.tabela th{font-size:12px;color:var(--text-secondary);font-weight:500;text-align:left;padding:12px 8px;border-bottom:1px solid var(--border-color-strong)}.tabela td{border-bottom:1px solid var(--border-color-default);padding:12px 8px;vertical-align:middle}.tabela input[type=checkbox]{width:17px;height:17px;accent-color:var(--text);cursor:pointer}.tabela .check{width:36px}.grupo td{padding:18px 8px 9px;font-size:12px}.grupo td>div{display:flex;align-items:center;justify-content:space-between;gap:12px}.grupo small{color:var(--text-secondary);font-size:11px}.grupo span{text-transform:capitalize;font-weight:500}.descricao{display:flex;align-items:center;gap:12px;max-width:100%;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;padding:0;cursor:pointer}.descricao strong{display:block;font-weight:500}.descricao small,.valor small{display:block;margin-top:3px;color:var(--text-secondary);font-size:11px}.icone{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;flex-shrink:0;background:var(--bg-card-elevated)}.icone.entrada{background:color-mix(in srgb,var(--finance-income) 14%,var(--bg-card-default))}.icone.saida{background:color-mix(in srgb,var(--finance-expense) 14%,var(--bg-card-default))}.entrada{color:var(--finance-income)}.saida{color:var(--finance-expense)}.neutro{color:var(--text-secondary)}.conta{color:var(--text-secondary)}.tabela .valor{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.categoria{max-width:150px;border:1px solid var(--border-color-default);border-radius:20px;padding:5px 8px;background:var(--bg-card-elevated);color:var(--text);font:500 12px var(--font-body);cursor:pointer}.categoria option{background:var(--bg-dropdown)}.mais{background:transparent;border:0;color:var(--text-secondary);cursor:pointer;padding:6px}.ativa{background:var(--bg-card-selected)}.tabela tbody tr:not(.grupo):hover{background:var(--bg-card-hover)}.footer,.lote{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 10px;font-size:12px;color:var(--text-secondary)}.footer button,.lote select{background:var(--bg-btn-secondary);border:1px solid var(--border-btn-secondary);color:var(--text);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}.lote{background:var(--bg-card-elevated);border-radius:8px}.lote select{background:var(--bg-dropdown)}.vazio{text-align:center;color:var(--text-secondary);padding:40px!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.card button:focus-visible,.card select:focus-visible,.card input:focus-visible{outline:2px solid var(--focus-color);outline-offset:2px}
+
+
+.mobileCell,.mobileSelecao{display:none}
+@media(max-width:768px){
+ .card{padding:8px 12px;min-width:0}
+ .scroll{overflow-x:visible;min-width:0}
+ .tabela{width:100%;min-width:0;table-layout:fixed}
+ .tabela thead,.linhaLancamento>td:not(.mobileCell){display:none}
+ .tabela .mobileCell{display:table-cell;padding:0;width:100%}
+ .mobileLinha{display:flex;align-items:center;gap:6px;min-width:0}
+ .mobileLinha>input{flex-shrink:0;margin:0}
+ .mobileLancamento{width:100%;min-width:0;flex:1;display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,auto);align-items:center;gap:9px;padding:13px 0;min-height:62px;text-align:left;border:0;background:none;color:var(--text);font:inherit;cursor:pointer}
+ .mobileLancamento .icone{width:32px;height:32px}
+ .mobileTexto{min-width:0;display:flex;flex-direction:column;gap:4px}
+ .mobileTexto strong,.mobileTexto small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mobileTexto strong{font-weight:500;font-size:13px}
+ .mobileTexto small{color:var(--text-secondary);font-size:11px}
+ .mobileValor{display:flex;flex-direction:column;gap:3px;align-items:flex-end;min-width:0;max-width:125px;text-align:right;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ .mobileValor small{color:var(--text-secondary);font-size:11px}
+ .grupo td{padding:17px 0 6px;border-bottom:0}
+ .grupo td>div{gap:6px;align-items:baseline;flex-wrap:wrap}
+ .grupo span{font-size:12px}.grupo small{font-size:11px;text-align:right;overflow-wrap:anywhere}
+ .grupo .contagemGrupo{display:none}
+ .footer,.lote{padding:10px 0;gap:8px}
+ .footer button,.lote select{min-height:44px;max-width:100%}
+ .mobileSelecao{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+ .mobileSelecao button{min-height:44px;padding:0 6px;background:none;border:0;color:var(--text-secondary);font:500 12px var(--font-body);cursor:pointer}
+ .lote{padding:8px}
+ .lote label{min-width:0}
+ .vazio{padding:24px 6px!important}
+}
+@media(max-width:430px){
+ .mobileLancamento{grid-template-columns:28px minmax(0,1fr) minmax(0,auto);gap:7px}
+ .mobileLancamento .icone{width:28px;height:28px}
+ .mobileValor{max-width:108px}
+}
+@media(max-width:360px){.card{padding-inline:9px}.mobileLancamento{gap:5px}.mobileValor{max-width:92px;font-size:11px}.mobileTexto strong{font-size:12px}}

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Check, ChevronRight } from 'lucide-react'
+import { IconeAvancar, IconeMarcar } from '../../../components/icons/Icones'
 import Valor from '../../../components/ui/Valor'
 import { diasAte, prazoRelativo, mesCurto } from '../../../lib/datas'
 import { somar } from '../calculos'
@@ -53,7 +53,7 @@ export default function ProximosVencimentos({ vencimentos, hoje, onMarcarPago })
                   aria-label={`Marcar ${v.nome} como pago`}
                 >
                   <span className={styles.check}>
-                    <Check size={14} strokeWidth={2.2} aria-hidden="true" />
+                    <IconeMarcar size={14} aria-hidden="true" />
                   </span>
                 </button>
               </li>
@@ -70,7 +70,7 @@ export default function ProximosVencimentos({ vencimentos, hoje, onMarcarPago })
         {vencimentos.length > 0 && (
           <Link to="/recurrent" className={styles.link}>
             Ver todos os {vencimentos.length}
-            <ChevronRight size={16} strokeWidth={1.8} aria-hidden="true" />
+            <IconeAvancar size={16} aria-hidden="true" />
           </Link>
         )}
       </div>

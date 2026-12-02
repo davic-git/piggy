@@ -1,6 +1,6 @@
 
 import { useContext } from 'react'
-import { Sun, Moon } from 'lucide-react'
+import { IconeLua, IconeSol } from '../icons/Icones'
 import { ThemeContext } from '../../lib/theme-context'
 
 import styles from './ThemeToggle.module.css'
@@ -25,8 +25,8 @@ export default function ThemeToggle({ compacto = false }) {
       title={descricao}
     >
       {temaEscuro
-        ? <Sun size={19} strokeWidth={1.8} aria-hidden="true" />
-        : <Moon size={19} strokeWidth={1.8} aria-hidden="true" />
+        ? <IconeSol size={19} aria-hidden="true" />
+        : <IconeLua size={19} aria-hidden="true" />
       }
     </button>
   )

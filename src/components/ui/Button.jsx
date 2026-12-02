@@ -1,7 +1,7 @@
 import styles from './Button.module.css'
 
 // variant: 'secondary' (contorno, padrão) ou 'primary' (o único botão cheio da tela)
-// icon / iconRight: um ícone do lucide-react, antes ou depois do texto
+// icon / iconRight: um ícone de components/icons/Icones, antes ou depois do texto
 export default function Button({
   variant = 'secondary',
   icon: Icon,

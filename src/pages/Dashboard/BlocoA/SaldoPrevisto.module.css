@@ -164,3 +164,24 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+@media (max-width: 768px) {
+  .coluna { flex: none; width: 100%; padding: 20px; border-left: 0;  }
+}
+@media (max-width: 430px) {
+  .coluna { padding: 16px 14px; }
+}
+
+@media (max-width: 768px) {
+  .destaque { font-size: clamp(32px, 9vw, 46px); line-height: 1.12; overflow-wrap: anywhere; }
+  .previsto { gap: 3px 8px; }
+  .diferenca { flex-basis: 100%; }
+  .rodape { flex-wrap: wrap; gap: 4px 12px; }
+  .conta div { flex-wrap: wrap; gap: 4px 8px; }
+  .tabelaWrap { overflow-x: auto; }
+}
+@media (max-width: 430px) {
+  .linkBotao { font-size: 12px; gap: 5px; }
+  .previstoRotulo { font-size: 12px; }
+  .previstoValor { font-size: 14px; }
+}

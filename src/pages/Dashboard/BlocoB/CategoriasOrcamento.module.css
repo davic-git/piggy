@@ -16,7 +16,7 @@
 .total {
   font-size: 24px;
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--text);
 }
 
 .detalhe {
@@ -53,7 +53,7 @@
 }
 
 .nome {
-  color: var(--text-primary);
+  color: var(--text);
 }
 
 .valores {
@@ -62,7 +62,7 @@
 }
 
 .gasto {
-  color: var(--text-primary);
+  color: var(--text);
 }
 
 .acima {
@@ -79,12 +79,11 @@
 
   background: color-mix(
     in srgb,
-    var(--bg-card-default) 75%,
-    var(--text-secondary)
-  8%
+    var(--bg-card-default) 92%,
+    var(--text-secondary) 8%
   );
 
-  --barra-preenchimento: var(--text-primary);
+  --barra-preenchimento: var(--text);
 }
 
 .percentual {
@@ -99,5 +98,5 @@
 
 .valorOrcamento strong {
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--text);
 }
